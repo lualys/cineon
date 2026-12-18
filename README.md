@@ -11,6 +11,12 @@ O projeto foi desenvolvido como atividade acadêmica da disciplina de Programaç
 
 A aplicação representa a interface frontend do projeto integrador de filmes, utilizando dados locais, sem integração com o backend nesta etapa.
 
+## Acesse o projeto
+
+O CineOn está disponível online através da Vercel.
+
+[**Acessar CineOn**](https://cineon-theta.vercel.app)
+
 ## Funcionalidades
 
 - Catálogo com 24 filmes.
