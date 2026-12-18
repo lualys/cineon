@@ -93,9 +93,8 @@ npm run build
 ## Desenvolvedores
 
 - Luana Silva Figueiredo
-- Thiago
 - Thiago Morais Jabobina
-- Edilúcia Mendes Barbosa 
+- Edilúcia Mendes Barbosa
 
 ## Informações acadêmicas
 
