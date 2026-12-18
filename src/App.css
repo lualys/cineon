@@ -1,0 +1,682 @@
+/* CONFIGURAÇÕES GERAIS */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+:root {
+  --vermelho: #e50914;
+  --fundo: #0b0b0f;
+  --card: #17171e;
+  --texto-secundario: #a1a1aa;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 22px 6%;
+  background: #0b0b0f;
+  border-bottom: 1px solid #25252d;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.logo span {
+  color: var(--vermelho);
+}
+
+.cabecalho nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.cabecalho nav a {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d4d4d8;
+  transition: color 0.3s;
+}
+
+.cabecalho nav a:hover {
+  color: var(--vermelho);
+}
+
+.descricao {
+  font-size: 12px;
+  color: var(--texto-secundario);
+}
+
+/* BANNER PRINCIPAL */
+
+.banner {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 70px 6%;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      #0b0b0f 0%,
+      rgba(11, 11, 15, 0.88) 30%,
+      rgba(11, 11, 15, 0.15) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #0b0b0f,
+      transparent 40%
+    ),
+    url("https://image.tmdb.org/t/p/original/xJHokMbljvjADYdit5fK5VQsXEG.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-color: #17171e;
+}
+
+.banner-conteudo {
+  max-width: 620px;
+}
+
+.destaque {
+  display: inline-block;
+  color: #ff4650;
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid rgba(229, 9, 20, 0.4);
+  padding: 7px 15px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.banner h1 {
+  font-size: clamp(42px, 6vw, 85px);
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 22px 0;
+  letter-spacing: -2px;
+}
+
+.banner-detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  color: #d4d4d8;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.banner-detalhes span:last-child {
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+.banner p {
+  color: #c4c4cc;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.botao-banner {
+  display: inline-block;
+  background: var(--vermelho);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.botao-banner:hover {
+  background: #b20710;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #e5091440;
+}
+
+/* CATÁLOGO */
+
+.catalogo {
+  max-width: 1600px;
+  margin: auto;
+  padding: 50px 6% 80px;
+  scroll-margin-top: 100px;
+}
+
+.subtitulo {
+  color: #ff4650;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.catalogo-titulo h2 {
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 8px 0;
+}
+
+.catalogo-titulo p {
+  color: var(--texto-secundario);
+  font-size: 15px;
+}
+
+/* PESQUISA E FILTROS */
+
+.filtros {
+  display: flex;
+  gap: 15px;
+  margin: 30px 0 15px;
+}
+
+.filtros input,
+.filtros select {
+  background: #191920;
+  border: 1px solid #30303a;
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.filtros input {
+  flex: 1;
+  min-width: 0;
+}
+
+.filtros select {
+  min-width: 200px;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+  border-color: var(--vermelho);
+  box-shadow: 0 0 0 3px #e5091415;
+}
+
+.filtros input::placeholder {
+  color: #85858f;
+}
+
+.contador {
+  font-size: 13px;
+  color: var(--texto-secundario);
+  margin-bottom: 25px;
+}
+
+/* ORGANIZAÇÃO DOS FILMES */
+
+.filmes-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+/* CARTÕES */
+
+.filme-card {
+  background: var(--card);
+  border: 1px solid #282830;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s,
+              box-shadow 0.3s,
+              border-color 0.3s;
+}
+
+.filme-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--vermelho);
+  box-shadow: 0 15px 35px #00000070;
+}
+
+.filme-imagem {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #25252d;
+}
+
+.filme-info {
+  padding: 20px;
+}
+
+.genero {
+  display: inline-block;
+  background: #e5091420;
+  color: #ff5963;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.filme-info h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.filme-info p {
+  color: #a1a1aa;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.avaliacao {
+  display: inline-block;
+  color: #fbbf24;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.filme-info .sinopse {
+  color: #b4b4be;
+  font-size: 13px;
+  line-height: 1.7;
+  border-top: 1px solid #303038;
+  padding-top: 12px;
+}
+
+.sem-resultados {
+  text-align: center;
+  color: #a1a1aa;
+  padding: 60px 20px;
+  background: #17171e;
+  border-radius: 10px;
+}
+
+/* RODAPÉ */
+
+.rodape {
+  background: #101015;
+  border-top: 1px solid #292930;
+  padding: 45px 20px;
+  text-align: center;
+  scroll-margin-top: 100px;
+}
+
+.rodape h2 {
+  color: var(--vermelho);
+  font-size: 28px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.rodape p {
+  color: #a1a1aa;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.rodape p:last-child {
+  margin-top: 25px;
+  color: #85858f;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+  .cabecalho {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 15px 5%;
+    gap: 12px;
+  }
+
+  .cabecalho nav {
+    gap: 20px;
+  }
+
+  .descricao {
+    width: 100%;
+    text-align: center;
+  }
+
+  .banner {
+    min-height: 480px;
+    padding: 45px 5%;
+    background-position: 65% center;
+  }
+
+  .banner p {
+    font-size: 15px;
+  }
+
+  .catalogo {
+    padding: 35px 5% 50px;
+  }
+
+  .filtros {
+    flex-direction: column;
+  }
+
+  .filtros select {
+    width: 100%;
+  }
+
+  .filmes-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .filme-info {
+    padding: 12px;
+  }
+
+  .filme-info h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .filmes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner-detalhes {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .banner h1 {
+    font-size: 42px;
+  }
+}
+
+/* NOVAS FUNCIONALIDADES CINEON] */
+
+.abas-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.aba {
+  background: #191920;
+  border: 1px solid #30303a;
+  color: #b4b4be;
+  border-radius: 8px;
+  padding: 12px 20px;
+  transition: 0.3s;
+}
+
+.aba:hover {
+  border-color: #e50914;
+  color: white;
+}
+
+.aba.ativa {
+  background: #e50914;
+  color: white;
+  border-color: #e50914;
+}
+
+.filtros {
+  flex-wrap: wrap;
+}
+
+.filtros select {
+  min-width: 150px;
+}
+
+.resultado-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.resultado-barra .contador {
+  margin: 0;
+}
+
+.limpar-filtros {
+  background: transparent;
+  border: none;
+  color: #ff5963;
+  font-size: 13px;
+}
+
+.limpar-filtros:hover {
+  text-decoration: underline;
+}
+
+/* NOVOS CARTÕES */
+
+.filmes-grid {
+  grid-template-columns:
+    repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.filme-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.poster-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.filme-imagem {
+  transition: transform 0.5s;
+}
+
+.filme-card:hover .filme-imagem {
+  transform: scale(1.05);
+}
+
+.botao-favorito {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+  background: #000000b0;
+  color: white;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(8px);
+  transition: 0.3s;
+}
+
+.botao-favorito:hover,
+.botao-favorito.ativo {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+.nota-poster {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  background: #000000c0;
+  color: #fbbf24;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.filme-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.filme-info .sinopse {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.botao-detalhes {
+  width: 100%;
+  margin-top: auto;
+  background: transparent;
+  border: 1px solid #44444e;
+  color: white;
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.botao-detalhes:hover {
+  background: #e50914;
+  border-color: #e50914;
+}
+
+/* JANELA DE DETALHES */
+
+.modal-filme {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(850px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: #17171e;
+  color: white;
+  border: 1px solid #35353f;
+  border-radius: 18px;
+  box-shadow: 0 20px 80px #000000;
+}
+
+.modal-filme::backdrop {
+  background: #000000c9;
+  backdrop-filter: blur(7px);
+}
+
+.modal-conteudo {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  position: relative;
+}
+
+.modal-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-info {
+  padding: 35px;
+}
+
+.modal-info h2 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+.modal-info h3 {
+  margin: 20px 0 10px;
+}
+
+.modal-info p {
+  color: #b4b4be;
+  line-height: 1.8;
+}
+
+.modal-detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+  color: #a1a1aa;
+}
+
+.fechar-modal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #000000a0;
+  border: 1px solid #ffffff30;
+  color: white;
+  font-size: 25px;
+  z-index: 2;
+}
+
+.modal-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.botao-secundario {
+  padding: 12px 20px;
+  background: #25252d;
+  color: white;
+  border: 1px solid #44444e;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.botao-secundario:hover {
+  border-color: #e50914;
+}
+
+@media (max-width: 768px) {
+  .modal-conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-imagem {
+    height: 280px;
+    object-fit: contain;
+    background: #0b0b0f;
+  }
+
+  .modal-info {
+    padding: 22px;
+  }
+
+  .modal-info h2 {
+    font-size: 26px;
+  }
+
+  .filmes-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .filmes-grid {
+    grid-template-columns: 1fr;
+  }
+}
