@@ -39,7 +39,8 @@ function Rodape() {
           <h3>Desenvolvedores</h3>
 
           <p>Luana Silva Figueiredo</p>
-          <p>Thiago</p>
+          <p>Thiago Morais Jacobina</p>
+          <p>Edilúcia Mendes Barbosa</p>
 
           <h3>Tecnologias</h3>
 
