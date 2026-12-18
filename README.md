@@ -45,6 +45,7 @@ A aplicação representa a interface frontend do projeto integrador de filmes, u
     │   │   ├── Cabecalho.jsx
     │   │   ├── FilmeCard.jsx
     │   │   ├── FilmeModal.jsx
+    │   │   └── Rodape.css
     │   │   └── Rodape.jsx
     │   ├── data/
     │   │   └── filmes.js
@@ -93,6 +94,8 @@ npm run build
 
 - Luana Silva Figueiredo
 - Thiago
+- Thiago Morais Jabobina
+- Edilúcia Mendes Barbosa 
 
 ## Informações acadêmicas
 
